@@ -20,6 +20,7 @@
   </a>
   <nav class="site-nav" id="site-nav">
     <a href="#showroom">Work</a>
+    <a href="#scrollshow">Showcase</a>
     <a href="samples/">Sample Sites</a>
     <a href="#services">Services</a>
     <a href="#pricing">Pricing</a>
@@ -81,6 +82,72 @@
         <button class="btn btn-ghost" id="panel-sound" type="button" hidden>Sound: off</button>
       </div>
     </aside>
+  </section>
+
+  <!-- ============ SCROLL SHOWCASE ============ -->
+  <section class="scrollshow" id="scrollshow" aria-label="Scroll showcase — sample sites that move as you scroll">
+    <div class="scrollshow-stage" id="ss-stage">
+
+      <!-- Scene 1 · Ember — the burger builds itself -->
+      <div class="ss-scene ss-scene-ember" id="ss-scene-ember">
+        <div class="ss-copy">
+          <p class="eyebrow">Sample site · Ember</p>
+          <h2>Watch it come <span class="gold">together</span>.</h2>
+          <p>A wood-fire kitchen site where the signature burger builds itself as you scroll — layer by layer, exactly as the kitchen stacks it.</p>
+          <a class="btn btn-ghost" href="ember/">Visit Ember →</a>
+        </div>
+        <div class="ss-burger" id="ss-burger" aria-hidden="true">
+          <div class="ss-layer"><img src="ember/assets/layers/b-crown.png" alt="" /><span class="ss-lab ss-lab-r">Crown bun</span></div>
+          <div class="ss-layer"><img src="ember/assets/layers/b-onion.png" alt="" /><span class="ss-lab ss-lab-l">Onion</span></div>
+          <div class="ss-layer"><img src="ember/assets/layers/b-pickles.png" alt="" /><span class="ss-lab ss-lab-r">Pickles</span></div>
+          <div class="ss-layer"><img src="ember/assets/layers/b-tomato.png" alt="" /><span class="ss-lab ss-lab-l">Tomato</span></div>
+          <div class="ss-layer"><img src="ember/assets/layers/b-bacon.png" alt="" /><span class="ss-lab ss-lab-r">Bacon</span></div>
+          <div class="ss-layer"><img src="ember/assets/layers/b-cheese.png" alt="" /><span class="ss-lab ss-lab-l">Cheese</span></div>
+          <div class="ss-layer"><img src="ember/assets/layers/b-patty.png" alt="" /><span class="ss-lab ss-lab-r">Patty</span></div>
+          <div class="ss-layer"><img src="ember/assets/layers/b-lettuce.png" alt="" /><span class="ss-lab ss-lab-l">Lettuce</span></div>
+          <div class="ss-layer"><img src="ember/assets/layers/b-base.png" alt="" /><span class="ss-lab ss-lab-r">Base bun</span></div>
+        </div>
+      </div>
+
+      <!-- Scene 2 · Noir Essence — the bottle, up close -->
+      <div class="ss-scene ss-scene-noir" id="ss-scene-noir">
+        <img class="ss-noir-img" id="ss-noir-img" src="noir-essence/assets/hero.jpg" alt="Noir Essence — fragrance bottle" loading="lazy" />
+        <div class="ss-noir-veil" id="ss-noir-veil"></div>
+        <div class="ss-copy ss-copy-bottom">
+          <p class="eyebrow">Sample site · Noir Essence</p>
+          <h2>A fragrance site that <span class="gold">tells its notes</span>.</h2>
+          <p>The bottle turns, the notes glow — bergamot, jasmine and rose, amber and oud — one scroll at a time.</p>
+          <a class="btn btn-ghost" href="noir-essence/">Enter Noir Essence →</a>
+        </div>
+      </div>
+
+      <!-- Scene 3 · Anar — the table -->
+      <div class="ss-scene ss-scene-anar" id="ss-scene-anar">
+        <div class="ss-copy">
+          <p class="eyebrow">Sample site · Anar</p>
+          <h2>A table worth <span class="gold">gathering around</span>.</h2>
+          <p>A Persian kitchen plated for the camera — golden tahdig, zereshk polo and the rest of the family table, served one scroll at a time.</p>
+          <a class="btn btn-ghost" href="anar/">Visit Anar →</a>
+        </div>
+        <figure class="ss-anar-frame" id="ss-anar-frame">
+          <img src="anar/assets/dish-tahdig.jpg" alt="Anar — golden tahdig" loading="lazy" />
+          <figcaption>Anar · Tahdig</figcaption>
+        </figure>
+      </div>
+
+      <!-- Finale -->
+      <div class="ss-finale" id="ss-finale">
+        <p class="eyebrow">ZhioStudio</p>
+        <h2>Every site we make is <span class="gold">built to be scrolled</span>.</h2>
+        <div class="hero-ctas">
+          <a class="btn btn-gold btn-lg" href="samples/">See all sample sites</a>
+          <a class="btn btn-ghost btn-lg" href="#contact">Start a project</a>
+        </div>
+      </div>
+
+      <p class="ss-scrollhint" id="ss-scrollhint">Scroll ↓</p>
+      <div class="ss-progress"><span id="ss-progress-bar"></span></div>
+    </div>
   </section>
 
   <!-- ============ SERVICES ============ -->
@@ -195,5 +262,6 @@
 <script src="assets/js/three.min.js"></script>
 <script src="assets/js/site.js"></script>
 <script src="assets/js/showroom.js"></script>
+<script src="assets/js/scrollshow.js"></script>
 </body>
 </html>

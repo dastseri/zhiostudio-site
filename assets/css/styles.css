@@ -196,3 +196,72 @@ h1,h2,h3,h4{font-family:var(--serif);font-weight:600;line-height:1.15}
   html{scroll-behavior:auto}
   .sample-panel{animation:none}
 }
+
+/* ---------- Scroll showcase (added 2026-12-06) ----------
+   A pinned, scroll-driven tour of the sample sites: the Ember burger
+   assembles from its layers, then Noir Essence and Anar take the stage.
+   Driven by assets/js/scrollshow.js via transforms/opacity only. */
+.scrollshow{position:relative;height:540vh;background:radial-gradient(120% 90% at 50% 0%,#1a1a21 0%,var(--bg) 62%)}
+.scrollshow-stage{position:sticky;top:0;height:100svh;overflow:hidden}
+.ss-scene{position:absolute;inset:0;display:flex;align-items:center;justify-content:center;gap:clamp(1.5rem,5vw,4.5rem);padding:6.2rem clamp(1rem,4vw,2.6rem) 3.4rem;will-change:opacity,transform}
+.ss-scene-ember{z-index:3}
+.ss-scene-noir{z-index:2;opacity:0}
+.ss-scene-anar{z-index:1;opacity:0}
+.ss-copy{max-width:430px;position:relative;z-index:5}
+.ss-copy h2{font-size:clamp(1.9rem,3.6vw,2.9rem);margin-bottom:.8rem;text-wrap:balance}
+.ss-copy p:not(.eyebrow){color:#d9d2c2;margin-bottom:1.4rem}
+.ss-copy-bottom{position:absolute;left:clamp(1rem,5vw,4rem);bottom:4.2rem;max-width:520px}
+.ss-copy-bottom p:not(.eyebrow){text-shadow:0 2px 14px rgba(0,0,0,.8)}
+.ss-copy-bottom h2{text-shadow:0 3px 22px rgba(0,0,0,.75)}
+
+/* Ember burger — layers stack in a column; JS spreads them apart */
+.ss-burger{position:relative;width:min(290px,60vw);display:flex;flex-direction:column;align-items:center;flex:none}
+.ss-layer{position:relative;width:100%;margin-top:-4.5%;will-change:transform}
+.ss-layer:first-child{margin-top:0}
+.ss-layer img{width:100%;height:auto;filter:drop-shadow(0 10px 18px rgba(0,0,0,.45))}
+.ss-lab{position:absolute;top:50%;transform:translateY(-50%);font:600 .68rem var(--sans);letter-spacing:.22em;text-transform:uppercase;color:var(--gold-soft);white-space:nowrap;opacity:0;pointer-events:none}
+.ss-lab-l{right:calc(100% + .9rem)}
+.ss-lab-r{left:calc(100% + .9rem)}
+.ss-lab::after{content:"";position:absolute;top:50%;width:.7rem;height:1px;background:var(--line)}
+.ss-lab-l::after{left:calc(100% + .15rem)}
+.ss-lab-r::after{right:calc(100% + .15rem)}
+
+/* Noir Essence — full-bleed bottle, veil lifts as you scroll */
+.ss-noir-img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;will-change:transform}
+.ss-noir-veil{position:absolute;inset:0;background:linear-gradient(200deg,rgba(8,8,11,.25) 30%,rgba(8,8,11,.82) 88%);pointer-events:none}
+
+/* Anar — framed plate photo */
+.ss-anar-frame{position:relative;flex:none;width:min(430px,78vw);border:1px solid var(--line);border-radius:20px;overflow:hidden;background:var(--panel);box-shadow:0 34px 90px rgba(0,0,0,.55);will-change:transform,opacity}
+.ss-anar-frame img{width:100%;aspect-ratio:4/5;object-fit:cover}
+.ss-anar-frame figcaption{padding:.7rem 1.1rem;font:600 .72rem var(--sans);letter-spacing:.22em;text-transform:uppercase;color:var(--gold-soft)}
+
+/* Finale */
+.ss-finale{position:absolute;inset:0;z-index:4;display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center;padding:6rem 1.2rem 3rem;opacity:0;pointer-events:none;background:radial-gradient(80% 60% at 50% 45%,rgba(10,10,14,.55),rgba(10,10,14,.88))}
+.ss-finale h2{font-size:clamp(2rem,4.4vw,3.3rem);max-width:760px;text-wrap:balance}
+.ss-finale .hero-ctas{pointer-events:auto}
+
+/* Progress + hint */
+.ss-progress{position:absolute;left:50%;transform:translateX(-50%);bottom:1.15rem;width:min(300px,60vw);height:2px;background:rgba(198,161,91,.18);border-radius:2px;z-index:6;overflow:hidden}
+.ss-progress span{display:block;height:100%;width:0;background:var(--gold);border-radius:2px}
+.ss-scrollhint{position:absolute;left:50%;transform:translateX(-50%);bottom:2rem;z-index:6;color:var(--muted);font-size:.78rem;letter-spacing:.24em;text-transform:uppercase}
+
+@media (max-width:860px){
+  .ss-scene{flex-direction:column;justify-content:center;gap:1.4rem;padding-top:5.4rem;text-align:center}
+  .ss-copy{max-width:520px}
+  .ss-copy .btn{margin:0 auto}
+  .ss-burger{width:min(215px,54vw)}
+  .ss-lab{display:none}
+  .ss-copy-bottom{left:50%;transform:translateX(-50%);bottom:3.6rem;width:calc(100% - 2rem);text-align:center}
+  .ss-copy-bottom .btn{margin:0 auto}
+  .ss-anar-frame{width:min(330px,80vw)}
+}
+
+/* Reduced motion / no-JS: everything rests assembled and readable */
+@media (prefers-reduced-motion:reduce){
+  .scrollshow{height:auto}
+  .scrollshow-stage{position:static;height:auto;display:flex;flex-direction:column}
+  .ss-scene{position:static;opacity:1 !important;transform:none !important;min-height:0;padding:4.5rem 1.2rem}
+  .ss-scene-noir{min-height:70vh}
+  .ss-finale{position:static;opacity:1;pointer-events:auto;min-height:0}
+  .ss-scrollhint,.ss-progress{display:none}
+}
