@@ -1,14 +1,16 @@
 /* ZhioStudio — scroll showcase driver.
-   One pinned stage, three sample-site scenes, driven purely by scroll
-   position: the Ember burger assembles from its layer PNGs, Noir
-   Essence's bottle closes in as its veil lifts, Anar's plate rises,
-   and the studio finale fades in. Transforms/opacity only. */
+   One pinned stage, driven purely by scroll position: the studio hero
+   opens the journey and crossfades into the sample-site scenes — the
+   Ember burger assembles from its layer PNGs, Noir Essence's bottle
+   closes in as its veil lifts, Anar's plate rises, and the studio
+   finale fades in. Transforms/opacity only. */
 (function () {
   var section = document.getElementById("scrollshow");
   if (!section) return;
   if (window.matchMedia("(prefers-reduced-motion: reduce)").matches) return;
 
   var stage = document.getElementById("ss-stage");
+  var opening = document.getElementById("ss-scene-open");
   var burger = document.getElementById("ss-burger");
   var layers = Array.prototype.slice.call(burger.querySelectorAll(".ss-layer"));
   var ember = document.getElementById("ss-scene-ember");
@@ -39,8 +41,14 @@
     var total = section.offsetHeight - window.innerHeight;
     var p = total > 0 ? clamp(-rect.top / total, 0, 1) : 0;
 
+    /* Scene 0 — Opening: the hero holds, then lifts away into Ember */
+    var oOut = seg(p, 0.05, 0.14);
+    opening.style.opacity = (1 - oOut).toFixed(3);
+    opening.style.transform = "translateY(" + (-38 * oOut).toFixed(1) + "px)";
+    opening.style.pointerEvents = oOut > 0.5 ? "none" : "auto";
+
     /* Scene 1 — Ember: layers fly together over the first stretch */
-    var q = easeOut(seg(p, 0.015, 0.30));
+    var q = easeOut(seg(p, 0.10, 0.36));
     var k = 1 - q;
     for (var i = 0; i < layers.length; i++) {
       var d = i - mid;
@@ -50,37 +58,37 @@
       var lab = layers[i].querySelector(".ss-lab");
       if (lab) lab.style.opacity = clamp(1.15 - q * 1.6, 0, 1).toFixed(2);
     }
-    burger.style.transform = "translateY(" + (-14 * seg(p, 0.30, 0.44)).toFixed(1) + "px)";
-    var eOut = seg(p, 0.385, 0.455);
+    burger.style.transform = "translateY(" + (-14 * seg(p, 0.36, 0.49)).toFixed(1) + "px)";
+    var eOut = seg(p, 0.435, 0.50);
     ember.style.opacity = (1 - eOut).toFixed(3);
     ember.style.transform = "translateY(" + (-36 * eOut).toFixed(1) + "px)";
     ember.style.pointerEvents = eOut > 0.5 ? "none" : "auto";
 
     /* Scene 2 — Noir Essence: fade in, bottle closes in, veil lifts */
-    var nIn = seg(p, 0.415, 0.475);
-    var nOut = seg(p, 0.665, 0.725);
+    var nIn = seg(p, 0.47, 0.525);
+    var nOut = seg(p, 0.685, 0.74);
     noir.style.opacity = (nIn * (1 - nOut)).toFixed(3);
     noir.style.pointerEvents = nIn > 0.5 && nOut < 0.5 ? "auto" : "none";
-    var nZoom = easeInOut(seg(p, 0.415, 0.725));
+    var nZoom = easeInOut(seg(p, 0.47, 0.74));
     noirImg.style.transform = "scale(" + (1.18 - 0.16 * nZoom).toFixed(3) + ")";
-    noirVeil.style.opacity = (1 - 0.45 * seg(p, 0.45, 0.66)).toFixed(3);
+    noirVeil.style.opacity = (1 - 0.45 * seg(p, 0.50, 0.68)).toFixed(3);
 
     /* Scene 3 — Anar: plate rises into frame */
-    var aIn = seg(p, 0.695, 0.765);
-    var aDim = seg(p, 0.895, 0.965);
+    var aIn = seg(p, 0.715, 0.775);
+    var aDim = seg(p, 0.90, 0.965);
     anar.style.opacity = (aIn * (1 - 0.72 * aDim)).toFixed(3);
     anar.style.pointerEvents = aIn > 0.5 && aDim < 0.5 ? "auto" : "none";
-    var aRise = easeOut(seg(p, 0.695, 0.83));
+    var aRise = easeOut(seg(p, 0.715, 0.84));
     anarFrame.style.transform = "translateY(" + (46 * (1 - aRise)).toFixed(1) + "px) scale(" + (0.955 + 0.045 * aRise).toFixed(3) + ")";
 
     /* Finale */
-    var fIn = seg(p, 0.90, 0.97);
+    var fIn = seg(p, 0.905, 0.97);
     finale.style.opacity = fIn.toFixed(3);
     finale.style.pointerEvents = fIn > 0.5 ? "auto" : "none";
 
     /* Chrome: progress bar + scroll hint */
     bar.style.width = (p * 100).toFixed(1) + "%";
-    hint.style.opacity = (1 - seg(p, 0.0, 0.035)).toFixed(2);
+    hint.style.opacity = (1 - seg(p, 0.01, 0.06)).toFixed(2);
   }
 
   var ticking = false;

@@ -198,7 +198,6 @@
     ZS.mode = "flat";
     $("#gl-wrap").style.display = "none";
     $("#showroom-hint").style.display = "none";
-    $(".hero-copy").style.display = "none";
     $("#fallback-grid").hidden = false;
   };
 

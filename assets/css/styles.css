@@ -201,9 +201,13 @@ h1,h2,h3,h4{font-family:var(--serif);font-weight:600;line-height:1.15}
    A pinned, scroll-driven tour of the sample sites: the Ember burger
    assembles from its layers, then Noir Essence and Anar take the stage.
    Driven by assets/js/scrollshow.js via transforms/opacity only. */
-.scrollshow{position:relative;height:540vh;background:radial-gradient(120% 90% at 50% 0%,#1a1a21 0%,var(--bg) 62%)}
+.scrollshow{position:relative;height:640vh;background:radial-gradient(120% 90% at 50% 0%,#1a1a21 0%,var(--bg) 62%)}
 .scrollshow-stage{position:sticky;top:0;height:100svh;overflow:hidden}
 .ss-scene{position:absolute;inset:0;display:flex;align-items:center;justify-content:center;gap:clamp(1.5rem,5vw,4.5rem);padding:6.2rem clamp(1rem,4vw,2.6rem) 3.4rem;will-change:opacity,transform}
+/* Opening scene — the studio hero IS the face now: it covers the stage
+   on load (same gradient as the section) and crossfades into Ember. */
+.ss-scene-open{z-index:5;background:radial-gradient(120% 90% at 50% 0%,#1a1a21 0%,var(--bg) 62%)}
+.ss-scene-open .hero-copy{padding:0}
 .ss-scene-ember{z-index:3}
 .ss-scene-noir{z-index:2;opacity:0}
 .ss-scene-anar{z-index:1;opacity:0}
